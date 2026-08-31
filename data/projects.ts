@@ -132,4 +132,39 @@ export const projects: Project[] = [
     },
     topics: ["AI Agents", "LangGraph", "Resume Parsing", "Parallel Execution"],
   },
+  {
+    number: "04",
+    category: "FILE INGESTION PLATFORM",
+    title: "InstantDrop",
+    description:
+      "A production-grade file sharing and real-time ingestion engine. Files are uploaded directly to Supabase Storage (S3-compatible) and processed asynchronously via BullMQ + Redis, broadcasting new file events to all connected clients over Socket.IO in under 20 ms.",
+    githubUrl: "https://github.com/yenugantirahul/instantdrop",
+    arch: {
+      nodes: [
+        { label: "Browser Upload", type: "accent", annotation: "multipart/form-data" },
+        { label: "Express API", annotation: "Multer streaming parser" },
+        { label: "BullMQ Worker", type: "worker", annotation: "retry + backoff" },
+      ],
+      branches: [
+        [{ label: "Supabase Storage", type: "db", annotation: "S3-compatible bucket" }],
+        [{ label: "Supabase DB", type: "db", annotation: "files table" }, { label: "Redis Pub/Sub", type: "queue", annotation: "file:new channel" }],
+      ],
+      branchAfter: 1,
+    },
+    meta: [
+      { key: "Frontend", val: "Next.js + React 19" },
+      { key: "Auth", val: "Clerk" },
+      { key: "Backend", val: "Express / TypeScript" },
+      { key: "Queue", val: "BullMQ" },
+      { key: "Storage", val: "Supabase Storage" },
+      { key: "Database", val: "Supabase (PostgreSQL)" },
+      { key: "Broker", val: "Redis Pub/Sub" },
+      { key: "Real-time", val: "Socket.IO (<20 ms)" },
+    ],
+    note: {
+      type: "ENGINEERING NOTE",
+      text: "Ingestion is fully decoupled: the upload endpoint enqueues a BullMQ job and returns immediately. The worker persists metadata to Supabase DB and publishes to Redis. A Socket.IO server subscribes to Redis and fans out the event to all connected clients — keeping latency under 20 ms without polling.",
+    },
+    topics: ["BullMQ", "Redis Pub/Sub", "Socket.IO", "Supabase Storage", "Async Processing"],
+  },
 ];
