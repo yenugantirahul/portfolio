@@ -1,38 +1,60 @@
-import { siteConfig } from "@/data/site";
+"use client";
+
+import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="pt-12 pb-16">
-      <div className="flex items-start justify-between gap-6 flex-wrap">
-        <div>
-          <div className="text-base font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            {siteConfig.name}
-          </div>
-          <div className="text-sm text-[var(--text-secondary)] mt-1 max-w-[42ch] leading-[1.5]">
-            {siteConfig.role}
-          </div>
-        </div>
-        <nav className="flex gap-4 items-center shrink-0" aria-label="External links">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled
+          ? "bg-[var(--bg)]/90 backdrop-blur-sm border-b border-[var(--border)]"
+          : "bg-transparent"
+      }`}
+      role="banner"
+    >
+      <div className="max-w-[860px] mx-auto px-6 py-5 flex items-center justify-between">
+        <a
+          href="#"
+          className="font-medium text-[var(--text-primary)] tracking-[-0.02em] hover:text-[var(--accent)] transition-colors duration-150"
+          aria-label="Rahul Yenuganti — Home"
+        >
+          RY
+        </a>
+        <nav className="flex items-center gap-8" aria-label="Main navigation">
+          <a
+            href="#projects"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-150 font-medium"
+          >
+            Projects
+          </a>
+          <a
+            href="#stack"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-150 font-medium"
+          >
+            Stack
+          </a>
+          <a
+            href="#timeline"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-150 font-medium"
+          >
+            Timeline
+          </a>
+          <a
+            href="#contributions"
+            className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-150 font-medium"
+          >
+            Open Source
+          </a>
           <ThemeToggle />
-          <a
-            id="github-link"
-            href={siteConfig.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs text-[var(--text-secondary)] tracking-[0.03em] transition-colors duration-150 hover:text-[var(--text-primary)]"
-          >
-            GitHub ↗
-          </a>
-          <a
-            id="resume-link"
-            href={siteConfig.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs text-[var(--accent)] border border-[var(--accent-border)] px-2.5 py-[5px] rounded-[3px] tracking-[0.03em] transition-all duration-150 hover:bg-[var(--accent-dim)]"
-          >
-            Resume
-          </a>
         </nav>
       </div>
     </header>

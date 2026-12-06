@@ -3,6 +3,7 @@ import Identity from "@/components/Identity";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
 import TimelineSection from "@/components/TimelineSection";
+import ContributionsSection from "@/components/ContributionsSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <ProjectsSection />
         <StackSection />
         <TimelineSection />
+        <ContributionsSection />
         <Footer />
       </div>
     </main>

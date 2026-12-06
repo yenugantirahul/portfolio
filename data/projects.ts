@@ -167,4 +167,39 @@ export const projects: Project[] = [
     },
     topics: ["BullMQ", "Redis Pub/Sub", "Socket.IO", "Supabase Storage", "Async Processing"],
   },
+  {
+    number: "05",
+    category: "JOB QUEUE PLATFORM",
+    title: "Taskly",
+    description:
+      "A background job processing platform for scheduling, executing, retrying, and monitoring async tasks via a lightweight SDK, reliable queues, and a real-time dashboard. Built for developer experience with type-safe job definitions and zero-config deployment.",
+    githubUrl: "https://github.com/yenugantirahul/taskly",
+    arch: {
+      nodes: [
+        { label: "SDK", type: "accent", annotation: "type-safe job definitions" },
+        { label: "API Gateway", annotation: "REST + WebSocket" },
+        { label: "Queue Workers", type: "worker", annotation: "horizontal scaling" },
+      ],
+      branches: [
+        [{ label: "Redis", type: "queue", annotation: "bullmq queues" }],
+        [{ label: "PostgreSQL", type: "db", annotation: "job metadata + results" }, { label: "Dashboard", type: "default", annotation: "real-time monitoring" }],
+      ],
+      branchAfter: 1,
+    },
+    meta: [
+      { key: "Language", val: "TypeScript" },
+      { key: "Queue", val: "BullMQ / Redis" },
+      { key: "Database", val: "PostgreSQL" },
+      { key: "SDK", val: "Type-safe, zero-config" },
+      { key: "Dashboard", val: "Real-time WebSocket" },
+      { key: "Retry", val: "Exponential backoff" },
+      { key: "Scheduling", val: "Cron + delayed jobs" },
+      { key: "Deploy", val: "Vercel + Railway" },
+    ],
+    note: {
+      type: "ENGINEERING NOTE",
+      text: "The SDK abstracts queue topology — developers define jobs as typed functions, and Taskly handles serialization, retries, and observability. The dashboard streams live updates via WebSocket so teams see job progress without polling.",
+    },
+    topics: ["BullMQ", "Redis", "TypeScript SDK", "Real-time Dashboard", "Job Queues"],
+  },
 ];
