@@ -11,48 +11,48 @@
 
 /* ── Dark theme (default) ──────────────────────────────────── */
 :root {
-  --bg:             #0d0d0d;
-  --surface:        #131313;
-  --border:         #232323;
+  --bg:             #0a0a0a;
+  --surface:        #111111;
+  --border:         #262626;
   --border-subtle:  #1a1a1a;
 
-  --text-primary:   #ddddd8;
-  --text-secondary: #7a7a75;
-  --text-muted:     #424240;
-  --text-label:     #545450;
+  --text-primary:   #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted:     #737373;
+  --text-label:     #525252;
 
-  --accent:         #c47b3a;
-  --accent-dim:     rgba(196, 123, 58, 0.12);
-  --accent-border:  rgba(196, 123, 58, 0.35);
-  --accent-node:    rgba(196, 123, 58, 0.3);
+  --accent:         #10b981;
+  --accent-dim:     rgba(16, 185, 129, 0.1);
+  --accent-border:  rgba(16, 185, 129, 0.3);
+  --accent-node:    rgba(16, 185, 129, 0.2);
 
-  --mono-color:     #7a9eb0;
-  --mono-dim:       #4a6070;
-  --mono-border:    rgba(122, 158, 176, 0.3);
+  --mono-color:     #737373;
+  --mono-dim:       #404040;
+  --mono-border:    rgba(115, 115, 115, 0.3);
 
   color-scheme: dark;
 }
 
 /* ── Light theme ───────────────────────────────────────────── */
 html.light {
-  --bg:             #f8f7f5;
-  --surface:        #efeeec;
-  --border:         #dddcd8;
-  --border-subtle:  #e8e7e4;
+  --bg:             #ffffff;
+  --surface:        #fafafa;
+  --border:         #e5e5e5;
+  --border-subtle:  #f5f5f5;
 
-  --text-primary:   #1a1a18;
-  --text-secondary: #5c5c58;
-  --text-muted:     #9a9a95;
-  --text-label:     #8a8a85;
+  --text-primary:   #171717;
+  --text-secondary: #525252;
+  --text-muted:     #a3a3a3;
+  --text-label:     #737373;
 
-  --accent:         #a8621f;
-  --accent-dim:     rgba(168, 98, 31, 0.07);
-  --accent-border:  rgba(168, 98, 31, 0.3);
-  --accent-node:    rgba(168, 98, 31, 0.25);
+  --accent:         #059669;
+  --accent-dim:     rgba(5, 150, 105, 0.08);
+  --accent-border:  rgba(5, 150, 105, 0.25);
+  --accent-node:    rgba(5, 150, 105, 0.15);
 
-  --mono-color:     #3a6a7a;
-  --mono-dim:       #6a8a95;
-  --mono-border:    rgba(58, 106, 122, 0.25);
+  --mono-color:     #525252;
+  --mono-dim:       #737373;
+  --mono-border:    rgba(82, 82, 82, 0.2);
 
   color-scheme: light;
 }
@@ -61,9 +61,9 @@ html.light {
 body {
   background-color: var(--bg);
   color: var(--text-primary);
-  line-height: 1.65;
+  line-height: 1.6;
   letter-spacing: -0.01em;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -76,4 +76,38 @@ a {
 ::selection {
   background: var(--accent-dim);
   color: var(--text-primary);
+}
+
+/* ── Focus visible ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
